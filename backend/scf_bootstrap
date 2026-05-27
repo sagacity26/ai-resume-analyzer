@@ -1,0 +1,12 @@
+#!/bin/bash
+# Tencent SCF Web Function bootstrap.
+#
+# SCF Web Function spec: the function must start an HTTP server listening on
+# 0.0.0.0:9000. SCF's gateway proxies inbound requests to this port.
+#
+# This file must be executable: `chmod +x scf_bootstrap` before deploying.
+set -e
+
+# SCF puts pip-installed packages on PYTHONPATH automatically when
+# `requirements.txt` is present at the function root. Just start uvicorn.
+exec uvicorn app.main:app --host 0.0.0.0 --port 9000 --workers 1

@@ -1,0 +1,52 @@
+# Tencent Cloud SCF (Serverless Cloud Function) — Web Function deployment
+#
+# Deploy:
+#   npm i -g serverless
+#   serverless deploy
+#
+# Docs: https://www.serverless.com/framework/docs/providers/tencent/guide/intro
+#
+# This uses SCF's "Web 函数" mode: SCF runs uvicorn as a normal HTTP server
+# on port 9000 and proxies HTTP requests through the function gateway.
+
+app: ai-resume-analyzer
+service: resume-api
+
+provider:
+  name: tencent
+  runtime: Python3.10
+  region: ap-shanghai      # change to ap-guangzhou / ap-beijing if you prefer
+  credentials: ~/credentials   # set via `sls credentials set` or env vars
+  environment:
+    DASHSCOPE_API_KEY: ${env:DASHSCOPE_API_KEY}
+    DASHSCOPE_MODEL: ${env:DASHSCOPE_MODEL, 'deepseek-chat'}
+    DASHSCOPE_BASE_URL: ${env:DASHSCOPE_BASE_URL, 'https://api.deepseek.com/v1'}
+    REDIS_URL: ${env:REDIS_URL, ''}
+    CACHE_TTL_SECONDS: '86400'
+    CORS_ORIGINS: ${env:CORS_ORIGINS, '*'}
+    LOG_LEVEL: INFO
+
+functions:
+  api:
+    handler: scf_bootstrap        # SCF Web Function entry script
+    type: web                     # critical: marks this as a Web Function
+    memorySize: 1024
+    timeout: 60
+    description: AI-powered resume analysis API
+    events:
+      - apigw:
+          name: resume-api-gw
+          parameters:
+            protocols:
+              - https
+            serviceName: resume-api-service
+            environment: release
+            endpoints:
+              - path: /
+                method: ANY
+                function:
+                  functionQualifier: $DEFAULT
+              - path: /{proxy+}
+                method: ANY
+                function:
+                  functionQualifier: $DEFAULT

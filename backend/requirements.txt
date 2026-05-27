@@ -1,0 +1,26 @@
+# Web framework
+fastapi==0.115.0
+uvicorn[standard]==0.32.0
+python-multipart==0.0.12
+
+# Config & validation
+pydantic==2.9.2
+pydantic-settings==2.5.2
+
+# PDF parsing
+pdfplumber==0.11.4
+pypdf==5.0.1
+
+# LLM (DashScope OpenAI-compatible client)
+openai==1.51.0
+
+# Cache
+redis[hiredis]==5.1.1
+
+# Utilities
+python-json-logger==2.0.7
+tenacity==9.0.0
+
+# Dev / test (move to requirements-dev.txt in real project)
+pytest==8.3.3
+httpx==0.27.2
