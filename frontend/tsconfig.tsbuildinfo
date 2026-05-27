@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/main.tsx","./src/types.ts","./src/vite-env.d.ts","./src/api/client.ts","./src/components/jobmatcher.tsx","./src/components/matchresult.tsx","./src/components/resumedetail.tsx","./src/components/resumeupload.tsx"],"version":"5.9.3"}
